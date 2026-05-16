@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老王</title>
+<meta name="description" content="用 AI 重做内容、营销与产品。一个人，三把杠杆。">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Georgia", "Noto Serif SC", "Source Han Serif SC", serif;
+    background: #f8f6f1;
+    color: #2c2c2c;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans { font-family: -apple-system, "PingFang SC", "Helvetica Neue", "SF Pro Text", sans-serif; }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 28px; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 680px; margin: 0 auto; padding: 60px 28px 40px;
+  }
+  .hero-label {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.7rem; color: #c8c0b0; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px;
+  }
+  .hero-name {
+    font-size: clamp(2.8rem, 6vw, 4rem); font-weight: 400; color: #1a1a1a;
+    line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 12px;
+  }
+  .hero-divider {
+    width: 24px; height: 2px; background: #2d4a3e; margin: 16px 0; border-radius: 1px;
+  }
+  .hero-tagline {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: clamp(0.9rem, 1.8vw, 1rem); color: #8a8273; line-height: 1.6; max-width: 420px; margin-bottom: 12px;
+  }
+  .hero-slogan {
+    font-size: 1rem; color: #6b6355; font-style: italic; max-width: 400px; margin-bottom: 40px;
+  }
+  .hero-meta {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.78rem; color: #c8c0b0; letter-spacing: 1px;
+  }
+  .hero-nav {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    margin-top: 40px; display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .hero-nav a {
+    font-size: 0.78rem; color: #b8b0a0; text-decoration: none;
+    letter-spacing: 1px; transition: color 0.2s;
+    border-bottom: 1px solid #e8e4da; padding-bottom: 2px;
+  }
+
+  section { padding: 80px 0; }
+  .section-number {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.7rem; color: #c8c0b0; letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(1.3rem, 2.5vw, 1.6rem); font-weight: 400; color: #2d4a3e;
+    margin-bottom: 4px; line-height: 1.2; letter-spacing: 1px;
+  }
+  .section-rule { width: 32px; height: 2px; background: #2d4a3e; margin: 16px 0 36px; }
+  .hero-name { color: #2d4a3e; }
+  .contact-list a:hover { color: #2d4a3e; border-color: #2d4a3e; }
+  .qr-wrap { position: relative; display: inline-block; }
+  .qr-wrap .qr-box {
+    position: absolute; top: 45px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 120px; border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.04); z-index: 10;
+    overflow: hidden; visibility: hidden; opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .qr-wrap .qr-box img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.82; transform: scale(1.04);
+  }
+  .qr-wrap:hover .qr-box { visibility: visible; opacity: 1; }
+
+  /* Now */
+  .now-list { list-style: none; }
+  .now-list li {
+    padding: 10px 0; border-bottom: 1px solid #f0ece4;
+    font-size: 0.9rem; color: #5a5a5a;
+  }
+  .now-list li:last-child { border-bottom: none; }
+  .now-list li::before { content: "— "; color: #d4cfc4; }
+
+  /* Skills */
+  .skill-item { margin-bottom: 28px; }
+  .skill-item:last-child { margin-bottom: 0; }
+  .skill-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 4px; }
+  .skill-label {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.7rem; color: #c8c0b0; letter-spacing: 2px; min-width: 60px;
+  }
+  .skill-name { font-size: 1rem; font-weight: 500; color: #1a1a1a; }
+  .skill-desc { font-size: 0.88rem; color: #8a8273; margin-left: 72px; line-height: 1.6; }
+  .skill-evidence {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.78rem; color: #b8b0a0; margin-left: 72px; margin-top: 4px;
+  }
+
+  /* About */
+  .about-text { font-size: 0.95rem; color: #5a5a5a; line-height: 2; max-width: 520px; }
+  .pullquote {
+    font-size: 1.3rem; color: #2d4a3e; text-align: center;
+    padding: 24px 0; margin: 20px 0; line-height: 1.4;
+    border-top: 1px solid #e0dbd0; border-bottom: 1px solid #e0dbd0;
+    letter-spacing: 1px; font-style: italic;
+  }
+  .belief-item {
+    padding: 22px 0; border-bottom: 1px dashed #e0dbd0;
+  }
+  .belief-item:first-child { padding-top: 0; }
+  .belief-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .belief-text {
+    font-size: 1.05rem; color: #3a3a3a; font-weight: 500; line-height: 1.5;
+    letter-spacing: 0.5px;
+  }
+  .belief-sign {
+    text-align: right; margin-top: 12px;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.85rem; color: #b8b0a0; letter-spacing: 1px;
+  }
+  .skill-label {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.7rem; color: #c8c0b0; letter-spacing: 0; min-width: 24px;
+  }
+  .about-text p { margin-bottom: 14px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: #2c2c2c; }
+
+  /* Works */
+  .work-item {
+    padding: 28px 0; border-top: 1px solid #e8e4da;
+  }
+  .work-item:last-child { border-bottom: 1px solid #e8e4da; }
+  .work-tags { display: flex; gap: 10px; margin-bottom: 6px; }
+  .work-tag {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.68rem; color: #b8b0a0; letter-spacing: 1px;
+  }
+  .work-title {
+    font-size: 1.1rem; color: #1a1a1a; font-weight: 500; text-decoration: none; display: inline-block;
+    transition: color 0.2s;
+  }
+  .work-title:hover { color: #8a8273; }
+  .work-desc {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.85rem; color: #8a8273; line-height: 1.6; margin-top: 6px; max-width: 440px;
+  }
+  .work-meta {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.75rem; color: #c8c0b0; margin-top: 6px;
+  }
+
+  /* Contact */
+  .contact-list {
+    list-style: none; display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .contact-list li {}
+  .contact-list a {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.9rem; color: #8a8273; text-decoration: none;
+    border-bottom: 1px solid #e0dbd0; padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-list a:hover { color: #1a1a1a; border-color: #1a1a1a; }
+
+  footer { padding: 60px 0 40px; }
+  footer .container { border-top: 1px solid #e8e4da; padding-top: 24px; }
+  .footer-colophon {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 0.75rem; color: #c8c0b0;
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 0; }
+    .hero { min-height: auto; padding: 80px 24px 40px; }
+    .skill-desc, .skill-evidence { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-label">个人主页 · 2026</div>
+  <h1 class="hero-name">老王</h1>
+  <div class="hero-divider"></div>
+  <div class="hero-tagline">创作者 · 创业者</div>
+  <div class="hero-slogan">AI + 营销 + 自媒体 = 一个人的产品经理</div>
+  <div class="hero-nav"><a href="#about">关于</a><a href="#works">作品</a><a href="#contact">联系</a></div>
+</section>
+
+<!-- Now -->
+<section>
+  <div class="container">
+    <div class="section-number">01</div>
+    <h2 class="section-title">现在在做什么</h2>
+    <div class="section-rule"></div>
+    <p class="now-updated" style="font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;font-size:0.78rem;color:#c8c0b0;margin-bottom:16px;letter-spacing:1px;">最近更新于 2026-05</p>
+    <ul class="now-list">
+      <li>打磨《AI 构建力》第二版课程</li>
+      <li>内测「学习复盘 Skill」beta 版</li>
+      <li>联调「破播内容迭代系统」6 个子 Agent</li>
+      <li>搭建「文章 → 配图 → 公众号」自动发布流水线</li>
+      <li>搭建个人主页</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Skills -->
+<section>
+  <div class="container">
+    <div class="section-number">02</div>
+    <h2 class="section-title">核心能力</h2>
+    <div class="section-rule"></div>
+    <div class="skill-item">
+      <div class="skill-head"><span class="skill-label">—</span><span class="skill-name">营销能力</span></div>
+      <div class="skill-desc">用简单的方法把好东西卖出去。</div>
+      <div class="skill-evidence">代表作：抖音实体获客 SOP · 抖搜索占位手册 · 老板商业破圈轻松 10 计</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-head"><span class="skill-label">—</span><span class="skill-name">AI 能力</span></div>
+      <div class="skill-desc">从 AI 编程到 AI 构建力，把方法论变成可复用的 Skill。</div>
+      <div class="skill-evidence">代表作：Notion2Wechat · 复盘沉淀资产 Skill · 《AI 构建力》·《人机共学方法论》…</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-head"><span class="skill-label">—</span><span class="skill-name">自媒体能力</span></div>
+      <div class="skill-desc">简单、持续输出价值内容。</div>
+      <div class="skill-evidence">代表作：「老王聊三句」· 全网同名</div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="section-number">03</div>
+    <h2 class="section-title">关于我</h2>
+    <div class="section-rule"></div>
+    <div class="about-text">
+        <p>我是老王。过去我和很多人一样，「想做的事太多、能完成的太少」。</p>
+        <p>直到我 All in AI，才发现真正的杠杆不是更努力，而是<strong>让 AI 成为你的数字员工</strong>。</p>
+        <div class="pullquote">「让 AI 成为你的数字员工」</div>
+        <p>现在我专注做三件事：用 AI 重构<strong>内容</strong>、用 AI 重构<strong>营销</strong>、用 AI 重做<strong>个人</strong>。</p>
+        <p>如果你也想「一个人，一家公司」，欢迎在下面找到我。</p>
+      </div>
+</section>
+
+<!-- Beliefs -->
+<section>
+  <div class="container">
+    <div class="section-number">04</div>
+    <h2 class="section-title">我相信的几件事</h2>
+    <div class="section-rule"></div>
+    <div class="belief-item"><span class="belief-text">AI 时代，器 → 术 → 法 → 道。</span></div>
+    <div class="belief-item"><span class="belief-text">AI 执行，人做决策。</span></div>
+    <div class="belief-item"><span class="belief-text">问题比答案更值钱。</span></div>
+    <div class="belief-item"><span class="belief-text">可复用的 Skill，复利资产。</span></div>
+    <div class="belief-item"><span class="belief-text">用 AI 完成一件具体的小事。</span></div>
+    <div class="belief-sign">—— 老王</div>
+  </div>
+</section>
+
+<!-- Works -->
+<section id="works">
+  <div class="container">
+    <div class="section-number">05</div>
+    <h2 class="section-title">精选作品</h2>
+    <div class="section-rule"></div>
+    <div class="work-item">
+      <div class="work-tags"><span class="work-tag">课程</span><span class="work-tag">·</span><span class="work-tag">AI</span></div>
+      <a class="work-title" target="_blank" href="https://tcnsbx06au2m.feishu.cn/wiki/YsBEwS5eFiiUMrkhOuAcF545nVe?from=from_copylink">《AI 构建力》 →</a>
+      <div class="work-desc">面向 AI 初学者的实战课程，从安装工具到构建完整项目，全程动手。</div>
+      <div class="work-meta">撰写中</div>
+    </div>
+    <div class="work-item">
+      <div class="work-tags"><span class="work-tag">工具</span><span class="work-tag">·</span><span class="work-tag">开源</span></div>
+      <a class="work-title" target="_blank" href="https://tcnsbx06au2m.feishu.cn/wiki/YsBEwS5eFiiUMrkhOuAcF545nVe?from=from_copylink">Notion → 公众号一键排版插件 →</a>
+      <div class="work-desc">把 Notion 文档一键转成公众号格式，AI 自动配图、自动排版。</div>
+      <div class="work-meta">已跑通 MVP</div>
+    </div>
+    <div class="work-item">
+      <div class="work-tags"><span class="work-tag">系统</span><span class="work-tag">·</span><span class="work-tag">Agent</span></div>
+      <a class="work-title" target="_blank" href="https://tcnsbx06au2m.feishu.cn/wiki/YsBEwS5eFiiUMrkhOuAcF545nVe?from=from_copylink">破播内容迭代系统 →</a>
+      <div class="work-desc">Hermes 主 Agent + 6 个子 Agent 协同的内容选题、生成、迭代系统。</div>
+      <div class="work-meta">联调中</div>
+    </div>
+    <div class="work-item">
+      <div class="work-tags"><span class="work-tag">Skill</span><span class="work-tag">·</span><span class="work-tag">方法论</span></div>
+      <a class="work-title" target="_blank" href="https://tcnsbx06au2m.feishu.cn/wiki/YsBEwS5eFiiUMrkhOuAcF545nVe?from=from_copylink">学习记录 Skill →</a>
+      <div class="work-desc">把每次学习沉淀成一份可复用的资产，让 AI 自动整理、归档、再利用。</div>
+      <div class="work-meta">已发布</div>
+    </div>
+    <div class="work-item">
+      <div class="work-tags"><span class="work-tag">Skill</span><span class="work-tag">·</span><span class="work-tag">学习</span></div>
+      <a class="work-title" target="_blank" href="https://tcnsbx06au2m.feishu.cn/wiki/YsBEwS5eFiiUMrkhOuAcF545nVe?from=from_copylink">人机分工学习计划器 →</a>
+      <div class="work-desc">基于「让 AI 干执行，人做理解」的方法论，自动拆解学习路径与每日任务。</div>
+      <div class="work-meta">已发布</div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section>
+  <div class="container">
+    <div class="section-number">06</div>
+    <h2 class="section-title">我能为你做什么</h2>
+    <div class="section-rule"></div>
+    <div class="work-item">
+      <div class="work-title">1v1 AI 工作流咨询</div>
+      <div class="work-desc">围绕你的具体业务，定制一套用 AI 替你干活的工作流。限定名额，明码标价。</div>
+    </div>
+    <div class="work-item">
+      <div class="work-title">企业内训 · 用 AI 重做内容与营销</div>
+      <div class="work-desc">为团队搭建从选题到分发的 AI 内容流水线，落地到具体岗位。</div>
+    </div>
+    <div class="work-item">
+      <div class="work-title">为创作者定制 Obsidian + AI 体系</div>
+      <div class="work-desc">把你的选题库、写作流、知识库，整合为一套可以组合的 AI 体系。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="section-number">07</div>
+    <h2 class="section-title">联系</h2>
+    <div class="section-rule"></div>
+    <ul class="contact-list">
+      <li><a href="https://v.douyin.com/T-s7VWStLxg/" target="_blank">抖音</a></li>
+      <li><span class="qr-wrap"><a href="#" onclick="return false;" style="cursor:default;">公众号</a><span class="qr-box"><img src="images/公众号二维码.png" alt="公众号二维码"></span></span></li>
+      <li><a href="" target="_blank">GitHub</a></li>
+      <li><span class="qr-wrap"><a href="#" onclick="return false;" style="cursor:default;">微信</a><span class="qr-box"><img src="images/微信二维码.png" alt="微信二维码"></span></span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+<div class="footer-text">© 2026 老王 · 一个人一家公司</div>
+<script>document.querySelector(".footer-text").innerHTML="© "+new Date().getFullYear()+" 老王 · 一个人一家公司"</script>
+  </div>
+</footer>
+
+</body>
+</html>
